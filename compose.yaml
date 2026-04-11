@@ -1,0 +1,32 @@
+services:
+  db-user:
+    image: postgres:18-alpine
+    container_name: postgres_dwsc_user
+    restart: always
+    environment:
+      POSTGRES_DB: dwsc_user
+      POSTGRES_USER: estudiante
+      POSTGRES_PASSWORD: estudiante
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_user:/var/lib/postgresql/data
+      - ./init-user.sql:/docker-entrypoint-initdb.d/init.sql
+
+  db-student:
+    image: postgres:18-alpine
+    container_name: postgres_dwsc_student
+    restart: always
+    environment:
+      POSTGRES_DB: dwsc_student
+      POSTGRES_USER: estudiante
+      POSTGRES_PASSWORD: estudiante
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data_student:/var/lib/postgresql/data
+      - ./init-student.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  postgres_data_user:
+  postgres_data_student:
